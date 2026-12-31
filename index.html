@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 Zaiba 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Parisienne, Quicksand, Dancing Script, Poppins, and Noto Nastaliq Urdu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Parisienne&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts */
+        .font-vibes { font-family: 'Great Vibes', cursive; }
+        .font-parisienne { font-family: 'Parisienne', cursive; }
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        .font-quicksand { font-family: 'Quicksand', sans-serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.35 !important;
+            direction: rtl;
+        }
+
+        /* Ultra-Cute Layered Shiny Glowing Pink Background */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 240, 248, 0.85) 0%, transparent 38%),
+                radial-gradient(circle at 85% 18%, rgba(255, 198, 226, 0.8) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(255, 228, 200, 0.55) 0%, transparent 48%),
+                linear-gradient(-45deg, #ff5ca8, #ff85c0, #ffc2e2, #e056a8, #ff9ebb);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            overflow: hidden;
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            color: #fff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+            50% { background-position: 0% 0%, 0% 0%, 0% 0%, 100% 50%; }
+            100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+        }
+
+        /* Animated Glassmorphism with Delicate Lace/Ribbon Accent */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 16px 46px rgba(214, 51, 132, 0.34),
+                inset 0 0 26px rgba(255, 255, 255, 0.45);
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.55);
+            pointer-events: none;
+        }
+
+        /* Shiny Glossy Button */
+        .shiny-btn {
+            background: linear-gradient(135deg, #ff2e88 0%, #ff82b8 50%, #ff2e88 100%);
+            background-size: 200% auto;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 28px rgba(255, 46, 136, 0.55), 0 0 18px rgba(255, 255, 255, 0.65);
+            transition: all 0.28s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shiny-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: rotate(25deg);
+            animation: shineSweep 3s infinite;
+        }
+
+        @keyframes shineSweep {
+            0% { left: -60%; }
+            30% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        .shiny-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 10px 30px rgba(255, 51, 133, 0.75), 0 0 25px rgba(255, 255, 255, 0.8);
+        }
+
+        .shiny-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Page Transitions */
+        .page {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(15px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            z-index: 10;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 20;
+        }
+
+        /* Background Sparkles */
+        #sparkle-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff, 0 0 14px #ffb3d9;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.5); }
+            50% { opacity: 0.95; transform: scale(1.2); }
+        }
+
+        /* Glowing Text Animation */
+        .glow-text {
+            background: linear-gradient(90deg, #ffffff, #ffe6f3, #fff3b0, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.95))
+                    drop-shadow(0 0 26px rgba(255, 20, 147, 0.75));
+            animation: shimmerText 4s linear infinite, pulseGlow 2.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulseGlow {
+            from {
+                text-shadow: 0 0 8px rgba(255,255,255,0.8), 0 0 16px rgba(255,105,180,0.8), 0 0 24px rgba(255,20,147,0.6);
+            }
+            to {
+                text-shadow: 0 0 14px rgba(255,255,255,1), 0 0 28px rgba(255,105,180,1), 0 0 42px rgba(255,20,147,0.95);
+            }
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .float-anim {
+            animation: floatHeart 3.5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar for Wishes Card */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+        }
+
+        /* Falling Balloons */
+        .balloon-wrapper {
+            position: fixed;
+            top: -140px;
+            z-index: 25;
+            cursor: pointer;
+            user-select: none;
+            animation: fallDown linear forwards;
+            transition: transform 0.15s ease;
+        }
+
+        .balloon-wrapper:active {
+            transform: scale(1.15);
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) translateX(0) rotate(-4deg); }
+            25% { transform: translateY(28vh) translateX(18px) rotate(5deg); }
+            50% { transform: translateY(56vh) translateX(-18px) rotate(-5deg); }
+            75% { transform: translateY(84vh) translateX(14px) rotate(4deg); }
+            100% { transform: translateY(120vh) translateX(0) rotate(-2deg); }
+        }
+
+        /* Pop Burst Particles */
+        .burst-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            animation: burstOut 0.65s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Shimmering Background Sparkles & Bokeh -->
+    <div id="sparkle-container"></div>
+
+    <!-- Cute Floating Audio Toggle & Replay Mini-Nav -->
+    <div class="fixed top-3 right-3 z-50 flex items-center gap-2">
+        <button id="audio-toggle" onclick="toggleAudio()" class="glass-card rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white cursor-pointer hover:scale-105 transition" title="Toggle Chimes & Pop Sounds">
+            🔊 Sound On
+        </button>
+        <button onclick="replayFromStart()" class="glass-card rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white cursor-pointer hover:scale-105 transition" title="Replay Surprise">
+            ↺ Replay
+        </button>
+    </div>
+
+    <!-- ==================== PAGE 1: INTRO SCREEN ==================== -->
+    <section id="page-1" class="page active p-4">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-md w-full text-center relative overflow-hidden">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-white/25 border border-white/50 text-xs font-semibold tracking-wider uppercase mb-3">
+                🎀 Bestie Edition 2027
+            </div>
+            <!-- Decorative Floating Emojis -->
+            <div class="text-5xl mb-3 float-anim">🎀💖✨</div>
+            <h1 class="font-parisienne text-5xl sm:text-6xl glow-text mb-4 leading-tight">
+                I have something for you
+            </h1>
+            <p class="text-pink-50 text-sm sm:text-base mb-8 font-medium tracking-wide">
+                A sparkling little surprise made with endless love for Zaiba 🥂💗
+            </p>
+            <button onclick="goToPage(2)" class="shiny-btn text-white font-bold text-lg px-10 py-3.5 rounded-full cursor-pointer tracking-wide">
+                Click Here 💗
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 2: FIREWORKS CELEBRATION ==================== -->
+    <section id="page-2" class="page bg-gradient-to-b from-[#330829]/80 via-[#6b124d]/65 to-[#ff4d94]/50">
+        <!-- Full-Screen Fireworks Canvas -->
+        <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Glowing Center Message -->
+        <div class="relative z-30 text-center px-6 max-w-3xl flex flex-col items-center justify-center h-full py-12">
+            <div class="flex-1 flex flex-col items-center justify-center">
+                <div class="text-5xl sm:text-6xl mb-4 animate-bounce">✨</div>
+                <h1 class="font-dancing font-bold text-4xl sm:text-6xl md:text-7xl glow-text leading-snug tracking-wide">
+                    ❤️HAPPY NEW YEAR 2027 MY DEAR BEST FRIEND ZAIBA❤️
+                </h1>
+            </div>
+
+            <!-- Continue Button at Bottom -->
+            <div class="pb-6">
+                <button onclick="goToPage(3)" class="shiny-btn text-white font-bold text-base sm:text-lg px-9 py-3.5 rounded-full cursor-pointer">
+                    Tap to Continue ✨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 3: HEARTFELT WISHES LETTER ==================== -->
+    <section id="page-3" class="page p-3 sm:p-6">
+        <div class="glass-card rounded-3xl w-full max-w-2xl h-[92vh] flex flex-col overflow-hidden relative">
+            <!-- Sticky Top Header -->
+            <div class="py-4 px-6 border-b border-white/35 text-center bg-white/15 backdrop-blur-md">
+                <h2 class="font-vibes text-4xl sm:text-5xl glow-text">
+                    My Bestie Jaan 🎀♥️
+                </h2>
+            </div>
+
+            <!-- Scrollable Wishes Content (Exact Order Preserved) -->
+            <div class="flex-1 overflow-y-auto custom-scroll p-5 sm:p-8 space-y-5 text-center text-white">
+                <div class="space-y-2 text-base sm:text-lg font-semibold drop-shadow-sm">
+                    <p>Will you be my forever person? 🥹</p>
+                    <p>Will you stay with me in every situation? 🫂</p>
+                    <p>I want to make countless beautiful memories with you. 💗</p>
+                </div>
+
+                <div class="h-px w-24 bg-white/55 mx-auto my-3"></div>
+
+                <p class="font-urdu text-xl sm:text-2xl text-pink-50 drop-shadow-md">
+                    نیا سال مبارک ہو میری پیاری جان! 🌸
+                </p>
+
+                <p class="font-urdu text-xl sm:text-2xl text-pink-50 drop-shadow-md">
+                    تم میری زندگی کا بہت خاص حصہ ہو۔ 🥹❤️
+                </p>
+
+                <p class="font-dancing text-3xl sm:text-4xl font-bold glow-text py-1">
+                    Love youu🫂💗
+                </p>
+
+                <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                    گزرتے سال کی تمہارے ساتھ گزاری ہوئی ہر یاد میرے لیے بہت قیمتی ہے۔ 🫀
+                </p>
+
+                <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                    میری دعا ہے کہ ہمارا یہ پیارا سا رشتہ ہمیشہ قائم رہے اور ہماری دوستی ہر گزرتے سال کے ساتھ مزید مضبوط ہو۔ 🌷
+                </p>
+
+                <p class="text-base sm:text-lg font-bold bg-white/20 rounded-2xl py-2.5 px-4 inline-block border border-white/40">
+                    I promise I’ll never get tired of choosing you. ♥️
+                </p>
+
+                <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                    میری جان، چاہے زندگی میں کچھ بھی ہو جائے، میں ہمیشہ تمہاری دوست بن کر تمہاری ساتھ رہنا چاہتی ہوں۔ 🫂💗
+                </p>
+
+                <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                    ہماری دوستی کبھی ختم نہ ہو۔ ہمیشہ ایسے ہی ساتھ رہیں۔ 🥺💍
+                </p>
+
+                <div class="h-px w-24 bg-white/55 mx-auto my-3"></div>
+
+                <div class="space-y-3 text-sm sm:text-base font-medium bg-white/15 rounded-2xl p-4 sm:p-5 border border-white/35">
+                    <p>💗May this year bring you endless happiness and countless reasons to smile.</p>
+                    <p>🦋 May all your dreams come true and all your prayers be answered.</p>
+                    <p>💗 May your life be filled with love, peace, success and beautiful moments.</p>
+                    <p>🫂 May you never have to cry over anything that hurts your heart.</p>
+                    <p>🌷 May every new day bring something beautiful into your life.</p>
+                </div>
+
+                <div class="space-y-4 pt-2">
+                    <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                        🤍 اللہ کرے یہ سال تمہارے لیے بہت سی خوشیاں لے کر آئے، تمہاری ہر دعا قبول ہو اور ہر خواب پورا ہو۔
+                    </p>
+                    <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                        🥹 اللہ تمہیں ہمیشہ خوش رکھے اور زندگی کی ہر پریشانی سے دور رکھے۔
+                    </p>
+                    <p class="font-urdu text-lg sm:text-xl text-pink-50 drop-shadow-md">
+                        🫀 تمہارے چہرے کی مسکراہٹ کبھی کم نہ ہو اور تمہیں ہمیشہ وہ سب ملے جس کی تم خواہش کرتی ہو۔
+                    </p>
+                </div>
+
+                <div class="space-y-3 text-sm sm:text-base font-medium pt-2 pb-4">
+                    <p>💍 May our friendship grow stronger with every passing year.</p>
+                    <p>💕 May this year be one of the most beautiful chapters of your life, and I hope I will always be a part of your happiest memories.</p>
+<p>💍 I know it is not too much but i hope you will like my little effort🥹🥹</p>
+
+                </div>
+            </div>
+
+            <!-- Sticky Bottom Button -->
+            <div class="p-4 border-t border-white/35 bg-white/15 backdrop-blur-md text-center">
+                <button onclick="goToPage(4)" class="shiny-btn text-white font-bold text-sm sm:text-base px-8 py-3 rounded-full cursor-pointer">
+                    Click Here for More Surprise 🎈✨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 4: FALLING BALLOONS SURPRISE ==================== -->
+    <section id="page-4" class="page justify-start pt-14 sm:pt-16 px-4">
+        <!-- Container for Falling Balloons Only -->
+        <div id="balloons-layer" class="fixed inset-0 pointer-events-none z-20 overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== WISH POPUP MODAL ==================== -->
+    <div id="wish-modal" onclick="closeWishModal()" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div onclick="event.stopPropagation()" class="glass-card rounded-3xl p-7 sm:p-9 max-w-sm w-full text-center transform scale-90 transition-transform duration-300" id="wish-modal-card">
+            <div id="wish-emoji" class="text-5xl mb-3 float-anim">🎁</div>
+            <h3 class="font-dancing text-2xl font-bold text-pink-100 mb-3">A Special Wish For You!</h3>
+            <p id="wish-text" class="text-white text-lg sm:text-xl font-medium leading-relaxed mb-6 drop-shadow-sm"></p>
+            <button onclick="closeWishModal()" class="shiny-btn text-white font-semibold px-8 py-2.5 rounded-full cursor-pointer text-sm sm:text-base">
+                Keep Popping Balloons 🎈
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* -------------------- 0. Web Audio API Chimes & Pop -------------------- */
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioEnabled) return null;
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playChime() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.06);
+                gain.gain.setValueAtTime(0.001, now + i * 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.06 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.45);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + i * 0.06);
+                osc.stop(now + i * 0.06 + 0.5);
+            });
+        }
+
+        function playPop() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(120, now + 0.12);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audio-toggle');
+            btn.textContent = audioEnabled ? '🔊 Sound On' : '🔇 Muted';
+            if (audioEnabled) playChime();
+        }
+
+        /* -------------------- 1. Background Sparkles & Bokeh -------------------- */
+        function createSparkles() {
+            const container = document.getElementById('sparkle-container');
+            container.innerHTML = '';
+            const count = 55;
+            for (let i = 0; i < count; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                const isBokeh = i < 10;
+                const size = isBokeh ? (Math.random() * 45 + 25) : (Math.random() * 5 + 2);
+                s.style.width = `${size}px`;
+                s.style.height = `${size}px`;
+                s.style.left = `${Math.random() * 100}%`;
+                s.style.top = `${Math.random() * 100}%`;
+                if (isBokeh) {
+                    s.style.background = 'rgba(255, 255, 255, 0.18)';
+                    s.style.boxShadow = '0 0 24px rgba(255, 220, 240, 0.45)';
+                }
+                s.style.animationDuration = `${Math.random() * 3.5 + 2}s`;
+                s.style.animationDelay = `${Math.random() * 4}s`;
+                container.appendChild(s);
+            }
+        }
+        createSparkles();
+
+        /* -------------------- 2. Page Navigation -------------------- */
+        let currentPage = 1;
+        let fireworksRunning = false;
+        let balloonInterval = null;
+        let fireworksCanvas = null;
+        let fireworksCtx = null;
+        let rockets = [];
+        let particles = [];
+
+        function goToPage(pageNum) {
+            playChime();
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage = pageNum;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+
+            if (pageNum === 2) {
+                startFireworks();
+                // Guaranteed immediate multi-burst on frame 0
+                triggerImmediateFireworksBurst();
+            } else if (fireworksCtx) {
+                fireworksCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+            }
+
+            if (pageNum === 4) {
+                startBalloons();
+            }
+        }
+
+        function replayFromStart() {
+            closeWishModal();
+            poppedWishesSet.clear();
+            wishIndex = 0;
+            popCount = 0;
+            document.getElementById('balloons-layer').innerHTML = '';
+            goToPage(1);
+        }
+
+        /* -------------------- 3. Canvas Fireworks (Page 2) -------------------- */
+        const fireworkColors = ['#ff4d94', '#ffd700', '#ff85c0', '#ffffff', '#7cf4ff', '#ff70d9', '#fff0a8'];
+
+        function spawnBurstAt(x, y, color) {
+            const count = 64;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, color || fireworkColors[i % fireworkColors.length]));
+            }
+        }
+
+        function triggerImmediateFireworksBurst() {
+            if (!fireworksCanvas) return;
+            const w = fireworksCanvas.width || window.innerWidth;
+            const h = fireworksCanvas.height || window.innerHeight;
+            spawnBurstAt(w * 0.25, h * 0.28, '#ffd700');
+            spawnBurstAt(w * 0.5, h * 0.22, '#ff4d94');
+            spawnBurstAt(w * 0.75, h * 0.30, '#7cf4ff');
+            spawnBurstAt(w * 0.38, h * 0.42, '#ffffff');
+            spawnBurstAt(w * 0.62, h * 0.40, '#ff85c0');
+        }
+
+        class Rocket {
+            constructor() {
+                const w = fireworksCanvas.width;
+                const h = fireworksCanvas.height;
+                this.x = Math.random() * w * 0.8 + w * 0.1;
+                this.y = h;
+                this.targetY = Math.random() * (h * 0.45) + h * 0.1;
+                this.speed = Math.random() * 4 + 6.5;
+                this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    spawnBurstAt(this.x, this.y, this.color);
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                fireworksCtx.beginPath();
+                fireworksCtx.arc(this.x, this.y, 3.2, 0, Math.PI * 2);
+                fireworksCtx.fillStyle = this.color;
+                fireworksCtx.fill();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = Math.random() > 0.25 ? color : fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.8 + 1.6;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.011;
+                this.size = Math.random() * 3.2 + 1.4;
+            }
+            update() {
+                this.vx *= 0.972;
+                this.vy *= 0.972;
+                this.vy += 0.065;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                return this.alpha > 0;
+            }
+            draw() {
+                fireworksCtx.save();
+                fireworksCtx.globalAlpha = this.alpha;
+                fireworksCtx.beginPath();
+                fireworksCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                fireworksCtx.fillStyle = this.color;
+                fireworksCtx.shadowBlur = 12;
+                fireworksCtx.shadowColor = this.color;
+                fireworksCtx.fill();
+                fireworksCtx.restore();
+            }
+        }
+
+        function startFireworks() {
+            fireworksCanvas = document.getElementById('fireworks-canvas');
+            fireworksCtx = fireworksCanvas.getContext('2d');
+
+            function resize() {
+                fireworksCanvas.width = window.innerWidth;
+                fireworksCanvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            if (fireworksRunning) return;
+            fireworksRunning = true;
+
+            function loop() {
+                if (currentPage !== 2) {
+                    requestAnimationFrame(loop);
+                    return;
+                }
+                fireworksCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+                if (Math.random() < 0.11) {
+                    rockets.push(new Rocket());
+                }
+
+                rockets = rockets.filter(r => {
+                    r.draw();
+                    return r.update();
+                });
+
+                particles = particles.filter(p => {
+                    p.draw();
+                    return p.update();
+                });
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* -------------------- 4. Falling Balloons Game (Page 4) -------------------- */
+        const balloonWishes = [
+            { emoji: "💖", text: "Zaiba, you are the brightest blessing in my life. Happy New Year 2027! ✨", isUrdu: false },
+            { emoji: "🌸", text: "اللہ کرے تمہاری زندگی ہمیشہ پھولوں کی طرح مہکتی رہے۔ آمین! 🤲", isUrdu: true },
+            { emoji: "🦋", text: "May 2027 bring you endless peace, magical moments, and big achievements!", isUrdu: false },
+            { emoji: "🥹", text: "تم جیسی پیاری دوست قسمت والوں کو ملتی ہے، ہمیشہ خوش رہو! 💗", isUrdu: true },
+            { emoji: "👑", text: "Keep shining like the queen. 🎉", isUrdu: false },
+            { emoji: "🌷", text: "ہماری دوستی ہمیشہ ایسے ہی ہنستی مسکراتی رہے۔ لو یو! 🫂", isUrdu: true },
+            { emoji: "💍", text: "No matter where life takes us, you will be always my best friend ♥️", isUrdu: false },
+            { emoji: "✨", text: "May every tear you ever shed turn into a reason to smile in 2027. 🌈", isUrdu: false },
+            { emoji: "🫀", text: "تمہاری مسکراہٹ میرے لیے بہت قیمتی ہے، کبھی اداس نہ ہونا! 💕", isUrdu: true },
+            { emoji: "🎀", text: "Cheers to more crazy laughs, and unforgettable memories! 🥂", isUrdu: false },
+            { emoji: "🤍", text: "میری دعا ہے کہ 2027 تمہارا اب تک کا سب سے خوبصورت سال ہو۔ 🌸", isUrdu: true },
+            { emoji: "🥰", text: "Thank you for being my safe place and my forever bestie! Love youu! 💗", isUrdu: false }
+        ];
+
+        const balloonColors = [
+            { main: "#ff4d94", dark: "#cc0052", light: "#ffb3d1" },
+            { main: "#ff85a2", dark: "#d6336c", light: "#ffd6e0" },
+            { main: "#ffd700", dark: "#c99700", light: "#fff5b8" },
+            { main: "#c77dff", dark: "#7b2cbf", light: "#e0aaff" },
+            { main: "#ff70a6", dark: "#c9184a", light: "#ffccd5" }
+        ];
+
+        let wishIndex = 0;
+        let popCount = 0;
+        const poppedWishesSet = new Set();
+
+        function createBalloon() {
+            if (currentPage !== 4) return;
+
+            const layer = document.getElementById('balloons-layer');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'balloon-wrapper pointer-events-auto';
+
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            const leftPos = Math.random() * 82 + 4; // 4% to 86%
+            const duration = Math.random() * 4 + 6.5; // 6.5s to 10.5s
+            const scale = Math.random() * 0.25 + 0.85;
+
+            wrapper.style.left = `${leftPos}%`;
+            wrapper.style.animationDuration = `${duration}s`;
+            wrapper.style.transform = `scale(${scale})`;
+
+            // Glossy SVG Balloon
+            wrapper.innerHTML = `
+                <svg width="72" height="105" viewBox="0 0 72 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22));">
+                    <defs>
+                        <radialGradient id="grad-${color.main.replace('#','')}" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="${color.light}" />
+                            <stop offset="45%" stop-color="${color.main}" />
+                            <stop offset="100%" stop-color="${color.dark}" />
+                        </radialGradient>
+                    </defs>
+                    <!-- String -->
+                    <path d="M36 74 Q 42 84, 34 93 T 38 104" stroke="rgba(255,255,255,0.85)" stroke-width="2" fill="none" />
+                    <!-- Knot -->
+                    <polygon points="36,68 31,75 41,75" fill="${color.dark}" />
+                    <!-- Balloon Body -->
+                    <ellipse cx="36" cy="36" rx="30" ry="34" fill="url(#grad-${color.main.replace('#','')})" />
+                    <!-- Glossy Highlight -->
+                    <ellipse cx="24" cy="22" rx="7" ry="12" transform="rotate(-25 24 22)" fill="rgba(255,255,255,0.55)" />
+                    <circle cx="29" cy="12" r="2.5" fill="rgba(255,255,255,0.7)" />
+                </svg>
+            `;
+
+            wrapper.addEventListener('click', (e) => {
+                e.stopPropagation();
+                popBalloon(wrapper, e.clientX, e.clientY, color.main);
+            });
+
+            wrapper.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const touch = e.touches[0];
+                popBalloon(wrapper, touch.clientX, touch.clientY, color.main);
+            }, { passive: false });
+
+            layer.appendChild(wrapper);
+
+            // Cleanup after falling off screen
+            setTimeout(() => {
+                if (wrapper.parentNode) wrapper.remove();
+            }, duration * 1000 + 200);
+        }
+
+        function popBalloon(el, x, y, color) {
+            if (!el.parentNode) return;
+            el.remove();
+            playPop();
+
+            // Create Burst Confetti & Heart Effect
+            const burstColors = [color, '#ffffff', '#ffd700', '#ff85c0', '#7cf4ff'];
+            for (let i = 0; i < 16; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'burst-dot';
+                const angle = (Math.PI * 2 * i) / 16;
+                const dist = Math.random() * 62 + 30;
+                dot.style.left = `${x}px`;
+                dot.style.top = `${y}px`;
+                dot.style.background = burstColors[i % burstColors.length];
+                dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 700);
+            }
+
+            // Pick Next Unique Wish before cycling
+            const wish = balloonWishes[wishIndex % balloonWishes.length];
+            poppedWishesSet.add(wishIndex % balloonWishes.length);
+            wishIndex++;
+            popCount = Math.min(poppedWishesSet.size, balloonWishes.length);
+
+            showWishModal(wish);
+        }
+
+        function showWishModal(wish) {
+            const modal = document.getElementById('wish-modal');
+            const card = document.getElementById('wish-modal-card');
+            const emojiEl = document.getElementById('wish-emoji');
+            const textEl = document.getElementById('wish-text');
+
+            emojiEl.textContent = wish.emoji;
+            textEl.textContent = wish.text;
+            if (wish.isUrdu) {
+                textEl.className = 'text-white text-xl sm:text-2xl font-urdu mb-6 drop-shadow-sm';
+            } else {
+                textEl.className = 'text-white text-lg sm:text-xl font-medium leading-relaxed mb-6 drop-shadow-sm font-poppins';
+            }
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            card.classList.remove('scale-90');
+            card.classList.add('scale-100');
+        }
+
+        function closeWishModal() {
+            const modal = document.getElementById('wish-modal');
+            const card = document.getElementById('wish-modal-card');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-90');
+        }
+
+        function startBalloons() {
+            if (balloonInterval) return;
+            // Spawn initial batch quickly
+            createBalloon();
+            setTimeout(createBalloon, 600);
+            setTimeout(createBalloon, 1200);
+            balloonInterval = setInterval(createBalloon, 1100);
+        }
+    </script>
+</body>
+</html>
